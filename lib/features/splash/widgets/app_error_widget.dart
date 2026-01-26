@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 import '../../../constants/app_icons.dart';
 
 class AppErrorWidget extends StatelessWidget {
+  final String errorText;
+  final Function retryFunction;
+
   const AppErrorWidget({
     super.key,
     required this.errorText,
     required this.retryFunction,
   });
-  final String errorText;
-  final Function retryFunction;
+
   @override
   Widget build(BuildContext context) {
     return Center(

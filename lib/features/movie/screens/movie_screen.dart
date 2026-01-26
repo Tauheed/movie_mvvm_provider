@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../constants/app_icons.dart';
+import '../../../services/route/route_constants.dart';
 import '../widgets/movies_widget.dart';
 
 class MovieScreen extends StatelessWidget {
@@ -12,7 +14,11 @@ class MovieScreen extends StatelessWidget {
         title: const Text("Popular Movies"),
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              GoRouter.of(
+                context,
+              ).pushNamed(RouteConstants.favoritePath, extra: false);
+            },
             icon: const Icon(
               AppIcons.favoriteIcon,
               color: Colors.red,
@@ -29,7 +35,13 @@ class MovieScreen extends StatelessWidget {
       body: ListView.builder(
         itemCount: 10,
         itemBuilder: (context, index) {
-          return const MoviesWidget();
+          return MoviesWidget(
+            tappedMovie: () {
+              GoRouter.of(
+                context,
+              ).pushNamed(RouteConstants.movieDetailPath, extra: false);
+            },
+          );
         },
       ),
     );

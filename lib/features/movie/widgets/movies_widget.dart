@@ -6,7 +6,9 @@ import 'favorite_btn_widget.dart';
 import 'genres_list_widget.dart';
 
 class MoviesWidget extends StatelessWidget {
-  const MoviesWidget({super.key});
+  final Function() tappedMovie;
+  const MoviesWidget({required this.tappedMovie, super.key});
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -16,9 +18,7 @@ class MoviesWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(12.0),
         child: InkWell(
           borderRadius: BorderRadius.circular(12.0),
-          onTap: () {
-            // TODO: Navigate To The Movie Details Screen
-          },
+          onTap: tappedMovie,
           child: Padding(
             padding: const EdgeInsets.all(8.0),
             child: IntrinsicWidth(

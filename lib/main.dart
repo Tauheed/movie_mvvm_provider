@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:movie_mvvm_provider/constants/app_theme.dart';
 import 'package:movie_mvvm_provider/features/movie/screens/movie_screen.dart';
 
+import 'services/route/route_config.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -12,10 +14,11 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
+      routerConfig: RouteConfig.router,
       title: 'Flutter Demo',
       theme: AppTheme.lightTheme,
-      home: const MovieScreen(),
+      //home: const MovieScreen(),
     );
   }
 }
