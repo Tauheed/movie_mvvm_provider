@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:movie_mvvm_provider/constants/app_theme.dart';
 import 'package:movie_mvvm_provider/features/movie/screens/movie_screen.dart';
 
 import 'services/route/route_config.dart';
 
-void main() {
+void main() async{
+  await dotenv.load(fileName: "assets/.env");
   runApp(const MyApp());
 }
 
