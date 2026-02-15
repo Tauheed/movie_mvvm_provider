@@ -24,11 +24,12 @@ class FavoritesScreen extends StatelessWidget {
       body: ListView.builder(
         itemCount: 10,
         itemBuilder: (context, index) {
-          return MoviesWidget(
-            tappedMovie: () {
-
-            },
-          );
+          // return MoviesWidget(
+          //   movieObj: ,
+          //   tappedMovie: () {
+          //
+          //   },
+          // );
         },
       ),
     );

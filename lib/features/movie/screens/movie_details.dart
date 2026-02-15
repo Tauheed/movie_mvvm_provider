@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:movie_mvvm_provider/features/movie/models/movies_model.dart';
 import '../../../constants/app_constants.dart';
 import '../../../custom_widgets/cached_image_widget.dart';
 import '../widgets/favorite_btn_widget.dart';
 import '../widgets/genres_list_widget.dart';
 
 class MovieDetailsScreen extends StatelessWidget {
-  const MovieDetailsScreen({super.key});
+  const MovieDetailsScreen({required this.movieObj, super.key});
+
+  final MoviesModel movieObj;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +21,7 @@ class MovieDetailsScreen extends StatelessWidget {
               height: size.height * 0.45,
               width: double.infinity,
               child: CachedImageWidget(
-                imgUrl: AppConstants.imageUrl,
+                imgUrl: 'https://image.tmdb.org/t/p/w500/${movieObj?.backdropPath}',
               ),
             ),
             SingleChildScrollView(
@@ -41,8 +44,8 @@ class MovieDetailsScreen extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 const SizedBox(height: 25),
-                                const Text(
-                                  "Movie Title",
+                                Text(
+                                  movieObj?.title ?? "Unknown",
                                   maxLines: 2,
                                   style: TextStyle(
                                     // color: Theme.of(context).textSelectionColor,
@@ -54,7 +57,7 @@ class MovieDetailsScreen extends StatelessWidget {
                                   height: 8,
                                 ),
                                 const SizedBox(height: 5.0),
-                                const Row(
+                                Row(
                                   children: [
                                     Icon(
                                       Icons.star,
@@ -62,10 +65,10 @@ class MovieDetailsScreen extends StatelessWidget {
                                       size: 20,
                                     ),
                                     SizedBox(width: 5),
-                                    Text("9/10"),
+                                    Text("${movieObj?.voteAverage}/10"),
                                     Spacer(),
                                     Text(
-                                      "Release Date",
+                                      movieObj?.releaseDate ?? "Unkwon",
                                       style: TextStyle(color: Colors.grey),
                                     ),
                                   ],
@@ -74,7 +77,7 @@ class MovieDetailsScreen extends StatelessWidget {
                                 const GenresListWidget(),
                                 const SizedBox(height: 15),
                                 Text(
-                                  "overview " * 200,
+                                  movieObj?.overview ?? "Unknown",
                                   textAlign: TextAlign.justify,
                                   style: const TextStyle(
                                     fontSize: 18.0,

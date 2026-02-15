@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movie_mvvm_provider/features/movie/models/movies_model.dart';
 import '../../../constants/app_constants.dart';
 import '../../../constants/app_icons.dart';
 import '../../../custom_widgets/cached_image_widget.dart';
@@ -6,8 +7,13 @@ import 'favorite_btn_widget.dart';
 import 'genres_list_widget.dart';
 
 class MoviesWidget extends StatelessWidget {
+  final MoviesModel movieObj;
   final Function() tappedMovie;
-  const MoviesWidget({required this.tappedMovie, super.key});
+  const MoviesWidget({
+    required this.movieObj,
+    required this.tappedMovie,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -28,8 +34,9 @@ class MoviesWidget extends StatelessWidget {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(12.0),
-                    child: const CachedImageWidget(
-                      imgUrl: AppConstants.imageUrl,
+                    child: CachedImageWidget(
+                      imgUrl:
+                          'https://image.tmdb.org/t/p/w500/${movieObj.backdropPath}',
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -37,21 +44,19 @@ class MoviesWidget extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          "Movie Title",
+                        Text(
+                          movieObj.title ?? "Unknown",
                           style: TextStyle(
-                              fontSize: 20, fontWeight: FontWeight.bold),
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                         const SizedBox(height: 10),
-                        const Row(
+                        Row(
                           children: [
-                            Icon(
-                              Icons.star,
-                              color: Colors.amber,
-                              size: 20,
-                            ),
+                            Icon(Icons.star, color: Colors.amber, size: 20),
                             SizedBox(width: 5),
-                            Text("8/10"),
+                            Text("${movieObj.voteAverage ?? "Unknown"}/10"),
                           ],
                         ),
                         const SizedBox(height: 10),
@@ -66,12 +71,12 @@ class MoviesWidget extends StatelessWidget {
                               color: Theme.of(context).colorScheme.secondary,
                             ),
                             const SizedBox(width: 5),
-                            const Text(
-                              "Release Date",
+                            Text(
+                              movieObj.releaseDate ?? "Unknown",
                               style: TextStyle(color: Colors.grey),
                             ),
                             const Spacer(),
-                            const FavoriteBtnWidget()
+                            const FavoriteBtnWidget(),
                           ],
                         ),
                       ],

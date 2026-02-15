@@ -15,7 +15,7 @@ class MovieProvider extends ChangeNotifier{
   List<MoviesModel>? movieList;
 
   void getMovieList() async{
-    movieList = await MovieRepository().getMovieResponse();
+    //movieList = await MovieRepository().getMovieResponse();
     notifyListeners();
   }
 }

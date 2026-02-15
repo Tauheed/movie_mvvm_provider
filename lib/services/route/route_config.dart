@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:movie_mvvm_provider/features/movie/models/movies_model.dart';
 import 'package:movie_mvvm_provider/features/movie/screens/favorites_screen.dart';
 import 'package:movie_mvvm_provider/features/movie/screens/movie_details.dart';
 import 'package:movie_mvvm_provider/features/movie/screens/movie_screen.dart';
@@ -37,7 +38,7 @@ class RouteConfig {
         pageBuilder: (context, state) {
           return NoTransitionPage(
             key: state.pageKey,
-            child: MovieDetailsScreen(),
+            child: MovieDetailsScreen(movieObj: state.extra as MoviesModel),
           );
         },
       ),

@@ -11,5 +11,5 @@ class ApiConstants {
 }
 
 class MovieConstant {
-  static const String popularMovieEndpoint = "/movie/popular?language=en-US&page=1";
+  static const String popularMovieEndpoint = "/movie/popular?language=en-US&page=";
 }

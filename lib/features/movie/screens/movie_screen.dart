@@ -1,12 +1,56 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:movie_mvvm_provider/features/movie/models/movies_model.dart';
 import 'package:movie_mvvm_provider/features/movie/repository/movie_repository.dart';
 import '../../../constants/app_icons.dart';
 import '../../../services/route/route_constants.dart';
 import '../widgets/movies_widget.dart';
 
-class MovieScreen extends StatelessWidget {
+class MovieScreen extends StatefulWidget {
   const MovieScreen({super.key});
+
+  @override
+  State<MovieScreen> createState() => _MovieScreenState();
+}
+
+class _MovieScreenState extends State<MovieScreen> {
+
+  List<MoviesModel> movieList = [];
+  final ScrollController _scrollController = ScrollController();
+  int pageCount = 1;
+
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+
+    getMovieData();
+    _scrollController.addListener(_scrollListener);
+  }
+
+  void getMovieData() async{
+    movieList = await MovieRepository().getMovieResponse(pageIndex: pageCount) ?? [];
+    pageCount++;
+    setState(() {
+    });
+  }
+
+  void _scrollListener() async {
+    if (_scrollController.position.pixels == _scrollController.position.maxScrollExtent) {
+      // User has reached the end of the list
+      print("Reached the end of the scroll!");
+      // Perform actions like loading more data here
+      List<MoviesModel> newList = await MovieRepository().getMovieResponse(pageIndex: pageCount) ?? [];
+      if (newList.length > 0) {
+        movieList.addAll(newList);
+        pageCount++;
+        setState(() {
+        });
+      }
+
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +71,7 @@ class MovieScreen extends StatelessWidget {
           ),
           IconButton(
             onPressed: () {
-              MovieRepository().getMovieResponse();
+              //MovieRepository().getMovieResponse();
             },
             icon: const Icon(
               AppIcons.darkMode,
@@ -36,16 +80,21 @@ class MovieScreen extends StatelessWidget {
         ],
       ),
       body: ListView.builder(
-        //controller: ,
-        itemCount: 10,
+        controller: _scrollController,
+        itemCount: movieList.length + 1,
         itemBuilder: (context, index) {
-          return MoviesWidget(
-            tappedMovie: () {
-              GoRouter.of(
-                context,
-              ).pushNamed(RouteConstants.movieDetailPath, extra: false);
-            },
-          );
+          if (index < movieList.length) {
+            return MoviesWidget(
+              movieObj: movieList[index],
+              tappedMovie: () {
+                GoRouter.of(
+                  context,
+                ).pushNamed(RouteConstants.movieDetailPath, extra: movieList[index]);
+              },
+            );
+          } else {
+            return const CircularProgressIndicator.adaptive();
+          }
         },
       ),
     );
